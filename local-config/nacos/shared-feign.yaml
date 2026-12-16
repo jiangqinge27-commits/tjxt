@@ -1,0 +1,10 @@
+# 服务间 Feign/OpenFeign 调用参数，可按网络状况调整。
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 5000
+            read-timeout: 15000
+            logger-level: basic

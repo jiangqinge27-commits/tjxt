@@ -1,0 +1,10 @@
+# Redis 同时供 Spring Data Redis 与 Redisson 使用。
+spring:
+  data:
+    redis:
+      host: ${TJ_REDIS_HOST:192.168.150.101}
+      port: ${TJ_REDIS_PORT:6379}
+      database: ${TJ_REDIS_DATABASE:0}
+      password: ${TJ_REDIS_PASSWORD:}
+      timeout: 5s
+      connect-timeout: 5s

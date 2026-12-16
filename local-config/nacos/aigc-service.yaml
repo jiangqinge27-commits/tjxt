@@ -1,0 +1,87 @@
+# 发布到 Nacos：Data ID = aigc-service.yaml，Group = DEFAULT_GROUP。
+# DeepSeek 负责 Chat/Agent/Tool Calling；OpenAI 负责 Embedding、TTS 和 STT。
+# ${TJ_xxx} 由运行 aigc-service 的 JVM/终端环境变量解析，真实密钥不存进 Nacos。
+spring:
+  elasticsearch:
+    uris: ${TJ_ELASTICSEARCH_URIS:http://192.168.150.101:19200}
+  ai:
+    # 保留百炼依赖仅用于兼容旧代码；当前主链路不启用 DashScope。
+    alibaba:
+      dashscope:
+        chat:
+          enabled: false
+        embedding:
+          enabled: false
+    # OpenAI 官方标准配置只负责 Embedding 与音频，不用于 Chat。
+    openai:
+      base-url: ${TJ_OPENAI_BASE_URL:https://api.openai.com}
+      api-key: ${TJ_OPENAI_API_KEY}
+      chat:
+        enabled: false
+      embedding:
+        enabled: true
+        options:
+          model: ${TJ_OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+          dimensions: ${TJ_OPENAI_EMBEDDING_DIMENSIONS:1024}
+      audio:
+        speech:
+          enabled: true
+          options:
+            model: ${TJ_OPENAI_TTS_MODEL:gpt-4o-mini-tts}
+            voice: ${TJ_OPENAI_TTS_VOICE:alloy}
+        transcription:
+          enabled: true
+          options:
+            model: ${TJ_OPENAI_STT_MODEL:whisper-1}
+    # 可选备用 Embedding：默认关闭，启用时必须同时关闭 OpenAI embedding。
+    ollama:
+      base-url: ${TJ_OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      chat:
+        enabled: false
+      embedding:
+        enabled: false
+        options:
+          model: ${TJ_OLLAMA_EMBEDDING_MODEL:bge-m3}
+    vectorstore:
+      elasticsearch:
+        initialize-schema: true
+        index-name: ${TJ_ES_VECTOR_INDEX:spring-ai-document-index}
+        # 与 TJ_OPENAI_EMBEDDING_DIMENSIONS 保持一致。
+        dimensions: 1024
+tj:
+  ai:
+    # 音频接口使用 OpenAI TTS/STT；没有可用音频模型时设为 false。
+    audio:
+      enabled: ${TJ_AI_AUDIO_ENABLED:true}
+    # DeepSeek 独立连接，由 SpringAIConfig 手动构建 OpenAiChatModel。
+    deepseek:
+      base-url: ${TJ_DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      api-key: ${TJ_DEEPSEEK_API_KEY}
+      chat:
+        options:
+          model: ${TJ_DEEPSEEK_CHAT_MODEL:deepseek-flash}
+          temperature: 0.3
+    # 新建会话与热门问题接口使用的展示信息。
+    session:
+      title: 天机AI助手
+      describe: 你好，我是天机AI助手，可以帮你推荐课程、查询课程信息或解答学习问题。
+      examples:
+        - title: 课程推荐
+          describe: 我想学习 Java，目前没有基础，帮我推荐一门合适的课程。
+        - title: 课程咨询
+          describe: 帮我介绍一下 Java 开发相关的课程内容和适合人群。
+        - title: 购买课程
+          describe: 我想购买课程，帮我查询价格并完成预下单。
+        - title: 知识讲解
+          describe: 请用一个例子讲解面向对象中的封装、继承和多态。
+        - title: 学习规划
+          describe: 帮我制定一份三个月入门后端开发的学习计划。
+        - title: 文案助手
+          describe: 请帮我把下面这段话润色得更清晰、更简洁。
+    # 可选：仅以后恢复百炼平台智能体模式时启用 AppAgentChatService 并填写。
+    # dashscope:
+    #   key: ${TJ_DASHSCOPE_API_KEY}
+    #   app-agent:
+    #     id: ${TJ_BAILIAN_APP_ID:}
+    #     tools:
+    #       - ${TJ_BAILIAN_COURSE_TOOL_ID:}

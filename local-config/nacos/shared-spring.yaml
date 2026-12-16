@@ -1,0 +1,8 @@
+# 通用 Spring 配置：aigc-service 及其它服务都会导入。
+spring:
+  jackson:
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
