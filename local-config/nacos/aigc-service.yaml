@@ -6,11 +6,20 @@ spring:
     uris: ${TJ_ELASTICSEARCH_URIS:http://192.168.150.101:19200}
   ai:
     # 保留百炼依赖仅用于兼容旧代码；当前主链路不启用 DashScope。
-    alibaba:
-      dashscope:
-        chat:
+    # Spring AI Alibaba M6.1 的条件属性前缀是 spring.ai.dashscope.*。
+    dashscope:
+      chat:
+        enabled: false
+      embedding:
+        enabled: false
+      image:
+        enabled: false
+      rerank:
+        enabled: false
+      audio:
+        transcription:
           enabled: false
-        embedding:
+        synthesis:
           enabled: false
     # OpenAI 官方标准配置只负责 Embedding 与音频，不用于 Chat。
     openai:

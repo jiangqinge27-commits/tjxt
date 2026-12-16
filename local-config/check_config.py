@@ -94,7 +94,7 @@ def main() -> int:
 
     # DeepSeek 独立负责 Chat，OpenAI 负责 Embedding/Audio，默认不启用 Ollama 或百炼。
     if not re.search(r"dashscope:\s*\n\s+chat:\s*\n\s+enabled: false\s*\n\s+embedding:\s*\n\s+enabled: false", aigc_text):
-        errors.append("DashScope chat 与 embedding 均必须关闭")
+        errors.append("spring.ai.dashscope 下 chat 与 embedding 均必须关闭")
     if not re.search(r"openai:\s*\n\s+base-url:.*\n\s+api-key:.*\n\s+chat:\s*\n\s+enabled: false\s*\n\s+embedding:\s*\n\s+enabled: true", aigc_text, re.S):
         errors.append("标准 OpenAI 必须关闭 chat 并启用 embedding")
     if not re.search(r"ollama:\s*\n\s+base-url:.*\n\s+chat:\s*\n\s+enabled: false\s*\n\s+embedding:\s*\n\s+enabled: false", aigc_text, re.S):

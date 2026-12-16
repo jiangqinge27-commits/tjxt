@@ -2,7 +2,6 @@ package com.tianji.aigc.config;
 
 import com.tianji.aigc.advisor.RecordOptimizationAdvisor;
 import com.tianji.aigc.memory.RedisChatMemory;
-import io.micrometer.observation.ObservationRegistry;
 import com.tianji.common.constants.Constant;
 import com.tianji.common.utils.WebUtils;
 import org.springframework.ai.chat.client.ChatClient;
@@ -69,8 +68,7 @@ public class SpringAIConfig {
             @Value("${tj.ai.deepseek.chat.options.model:deepseek-flash}") String model,
             @Value("${tj.ai.deepseek.chat.options.temperature:0.3}") double temperature,
             ToolCallingManager toolCallingManager,
-            RetryTemplate retryTemplate,
-            ObservationRegistry observationRegistry
+            RetryTemplate retryTemplate
     ) {
         OpenAiApi openAiApi = OpenAiApi.builder()
                 .baseUrl(baseUrl)
@@ -85,7 +83,6 @@ public class SpringAIConfig {
                 .defaultOptions(options)
                 .toolCallingManager(toolCallingManager)
                 .retryTemplate(retryTemplate)
-                .observationRegistry(observationRegistry)
                 .build();
     }
 
